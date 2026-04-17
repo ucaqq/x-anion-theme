@@ -1,0 +1,403 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-surface: #0d0d15;
+    --color-surface-low: #13131b;
+    --color-surface-card: #191922;
+    --color-surface-bright: #2b2b38;
+    --color-outline: #484750;
+    --color-text: #efecf8;
+    --color-text-muted: #acaab5;
+    --color-primary: #89acff;
+    --color-secondary: #ff6c95;
+    --color-tertiary: #81ecff;
+
+    --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+    @apply m-0 bg-surface text-text;
+    font-family: var(--font-body);
+}
+
+a {
+    @apply text-inherit no-underline;
+}
+
+#neo-wrapper {
+    @apply min-h-screen bg-surface;
+}
+
+#neo-main {
+    @apply mx-auto w-full max-w-[1400px] px-4 pb-12 md:px-8;
+}
+
+.neo-header {
+    @apply sticky top-0 z-40 mb-8 flex flex-col gap-4 bg-surface-low/95 px-4 py-4 backdrop-blur md:mb-10 md:flex-row md:items-center md:justify-between md:px-8;
+}
+
+.neo-header__brand-wrap {
+    @apply flex items-center gap-6;
+}
+
+.neo-header__brand {
+    @apply flex items-center gap-3;
+}
+
+.neo-header__logo {
+    @apply h-10 w-auto rounded-md;
+}
+
+.neo-header__name {
+    @apply text-2xl font-black italic tracking-tight text-primary;
+    font-family: var(--font-headline);
+}
+
+.neo-header__menu {
+    @apply hidden items-center gap-5 md:flex;
+}
+
+.neo-header__menu-item {
+    @apply rounded-full px-4 py-2 text-sm font-semibold text-text-muted transition hover:bg-surface-bright hover:text-text;
+}
+
+.neo-header__menu-toggle {
+    @apply ml-auto rounded-full border border-outline/40 bg-surface-card px-4 py-2 text-xs font-bold uppercase tracking-wider text-text md:hidden;
+}
+
+.neo-header__search {
+    @apply w-full md:w-[320px];
+}
+
+.neo-header__search-input {
+    @apply w-full rounded-full border border-outline/30 bg-surface-card px-4 py-2 text-sm text-text outline-none;
+}
+
+.neo-header__search-input::placeholder {
+    @apply text-text-muted;
+}
+
+.neo-header__menu-overlay {
+    @apply pointer-events-none fixed inset-0 z-50 bg-black/0 opacity-0 transition duration-300 md:hidden;
+}
+
+.neo-header__menu-drawer {
+    @apply absolute right-4 top-20 w-[min(22rem,calc(100%-2rem))] translate-y-2 rounded-2xl border border-outline/40 bg-surface-card/95 p-3 opacity-0 shadow-2xl backdrop-blur transition duration-300;
+}
+
+.neo-header__menu-drawer-item {
+    @apply block rounded-xl px-4 py-3 text-sm font-semibold text-text-muted transition hover:bg-surface-bright hover:text-text;
+}
+
+.neo-header--menu-open .neo-header__menu-overlay {
+    @apply pointer-events-auto bg-black/55 opacity-100;
+}
+
+.neo-header--menu-open .neo-header__menu-drawer {
+    @apply translate-y-0 opacity-100;
+}
+
+.neo-hero {
+    @apply relative mb-8 overflow-hidden rounded-[1.8rem] bg-surface-card px-6 py-16 md:px-12;
+}
+
+.neo-hero::before {
+    content: "";
+    @apply absolute inset-0;
+    background: linear-gradient(45deg, #0d0d15 10%, #1f1f29 48%, #252530 100%);
+}
+
+.neo-hero > div {
+    @apply relative z-10 max-w-3xl;
+}
+
+.neo-hero__tag {
+    @apply mb-4 inline-flex rounded-full bg-secondary/30 px-4 py-1 text-xs font-bold uppercase tracking-[0.18em] text-tertiary;
+}
+
+.neo-hero__title {
+    @apply m-0 text-4xl font-extrabold leading-tight text-text md:text-6xl;
+    font-family: var(--font-headline);
+}
+
+.neo-hero__desc {
+    @apply mt-4 max-w-2xl text-base leading-relaxed text-text-muted md:text-lg;
+}
+
+.neo-hero__stats {
+    @apply mt-6 flex items-center gap-2;
+}
+
+.neo-hero__stat {
+    @apply text-xs font-semibold uppercase tracking-[0.16em] text-text-muted;
+}
+
+.neo-hero__dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full bg-primary;
+}
+
+.neo-grid-wrap {
+    @apply space-y-6;
+}
+
+.neo-section-head {
+    @apply flex flex-col gap-2 md:flex-row md:items-end md:justify-between;
+}
+
+.neo-section-subtitle {
+    @apply text-sm text-text-muted;
+}
+
+.neo-block-title {
+    @apply text-2xl font-extrabold text-text md:text-3xl;
+    font-family: var(--font-headline);
+}
+
+.neo-grid {
+    @apply grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 xl:grid-cols-4;
+}
+
+.neo-card {
+    @apply block rounded-2xl bg-surface-card p-3 transition hover:bg-surface-bright;
+}
+
+.neo-card__thumb-wrap {
+    @apply relative mb-3 overflow-hidden rounded-xl;
+}
+
+.neo-card__thumb {
+    @apply aspect-video w-full object-cover;
+}
+
+.neo-card__labels {
+    @apply absolute bottom-2 left-2 flex flex-wrap gap-1;
+}
+
+.neo-chip {
+    @apply inline-flex rounded-full bg-secondary/25 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-tertiary;
+}
+
+.neo-card__title {
+    @apply m-0 line-clamp-2 text-sm font-bold leading-snug text-text md:text-base;
+}
+
+.neo-card__meta {
+    @apply mt-2 text-xs text-text-muted;
+}
+
+.neo-post {
+    @apply grid grid-cols-1 gap-8 lg:grid-cols-12;
+}
+
+.neo-post__main {
+    @apply lg:col-span-8;
+}
+
+.neo-post__side {
+    @apply lg:col-span-4;
+}
+
+.neo-post__player-wrap {
+    @apply mb-5 overflow-hidden rounded-2xl;
+}
+
+.neo-player {
+    @apply aspect-video;
+}
+
+.neo-player #player-wrapper {
+    @apply h-full overflow-hidden rounded-2xl;
+}
+
+.neo-player__cdn-list {
+    @apply mt-3 flex flex-wrap gap-2;
+}
+
+.neo-pill-button {
+    @apply rounded-full border border-outline/30 bg-surface-card px-3 py-1 text-xs text-text-muted;
+}
+
+.neo-pill-button--active {
+    @apply border-primary bg-primary/20 text-text;
+}
+
+.neo-pill-button--inactive {
+    @apply opacity-90;
+}
+
+.neo-post__title {
+    @apply mb-2 mt-0 text-2xl font-extrabold leading-tight md:text-4xl;
+    font-family: var(--font-headline);
+}
+
+.neo-post__meta {
+    @apply mb-4 text-sm text-text-muted;
+}
+
+.neo-post__description {
+    @apply mb-5 max-w-3xl text-sm leading-7 text-text-muted;
+}
+
+.neo-tag-list {
+    @apply mb-5 flex flex-wrap gap-2;
+}
+
+.neo-post__content-card {
+    @apply rounded-2xl bg-surface-card p-5 text-sm leading-7 text-text-muted;
+}
+
+.neo-post__parts {
+    @apply mt-5 flex flex-wrap gap-2;
+}
+
+.neo-post__actions {
+    @apply mt-4;
+}
+
+.neo-action-link {
+    @apply inline-flex rounded-full border border-primary/40 bg-primary/20 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-text;
+}
+
+.neo-part-link {
+    @apply rounded-full border border-outline/30 bg-surface-low px-3 py-1 text-xs text-text-muted;
+}
+
+.neo-part-link--active {
+    @apply border-primary bg-primary/20 text-text;
+}
+
+.neo-comments-wrap {
+    @apply mt-8;
+}
+
+.comments .comments__toggle {
+    @apply text-xl font-extrabold text-text;
+    font-family: var(--font-headline);
+}
+
+.comments .comments__toggle__badge {
+    @apply bg-transparent text-xl text-text;
+}
+
+.comments .comment-form__inputs {
+    @apply rounded-xl border border-outline/30 bg-surface-card p-4;
+}
+
+.comments .comment-form__actions__submit__button,
+.comments .comments__list__load-more {
+    @apply rounded-full border border-outline/30 bg-surface-card px-4 py-2 text-sm text-text;
+}
+
+.comments .comments__list__item {
+    @apply border-0 border-t border-outline/20 py-4;
+}
+
+.comments .comments__list__item__info__name {
+    @apply text-sm font-bold text-tertiary;
+}
+
+.comments .comments__list__item__info__time,
+.comments .comments__list__item__body {
+    @apply text-sm text-text-muted;
+}
+
+.comments .comments__list__item__actions__button {
+    @apply text-xs text-primary;
+}
+
+.neo-related {
+    @apply rounded-2xl bg-surface-card p-4;
+}
+
+@media (min-width: 1024px) {
+    .neo-post__side {
+        @apply sticky top-24 self-start;
+    }
+}
+
+.neo-related__item {
+    @apply mb-3 flex gap-3 rounded-xl p-2 transition hover:bg-surface-bright;
+}
+
+.neo-related__thumb-wrap {
+    @apply w-32 shrink-0 overflow-hidden rounded-lg;
+}
+
+.neo-related__thumb {
+    @apply aspect-video w-full object-cover;
+}
+
+.neo-related__title {
+    @apply m-0 line-clamp-2 text-sm font-semibold text-text;
+}
+
+.neo-related__meta {
+    @apply mt-1 text-xs text-text-muted;
+}
+
+.neo-load-more {
+    @apply mt-3 w-full rounded-full border border-outline/30 bg-surface-low px-4 py-2 text-sm text-text;
+}
+
+.neo-pagination-wrap {
+    @apply mt-3;
+}
+
+.neo-pagination {
+    @apply flex flex-wrap items-center justify-center gap-2;
+}
+
+.neo-pagination__link {
+    @apply inline-flex min-w-9 items-center justify-center rounded-full border border-outline/30 bg-surface-low px-3 py-2 text-sm text-text-muted;
+}
+
+.neo-pagination__item--active .neo-pagination__link {
+    @apply border-primary bg-primary/25 text-text;
+}
+
+.neo-footer {
+    @apply mt-12 bg-surface-low px-4 py-8 md:px-8;
+}
+
+.neo-footer__top {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-12;
+}
+
+.neo-footer__brand {
+    @apply md:col-span-4;
+}
+
+.neo-footer__logo {
+    @apply mb-3 h-10 w-auto rounded;
+}
+
+.neo-footer__site-name {
+    @apply m-0 text-xl font-extrabold text-text;
+    font-family: var(--font-headline);
+}
+
+.neo-footer__text {
+    @apply mt-3 text-sm text-text-muted;
+}
+
+.neo-footer__menus {
+    @apply grid grid-cols-1 gap-4 md:col-span-8 md:grid-cols-3;
+}
+
+.neo-footer__menu-title {
+    @apply text-sm font-bold text-text;
+}
+
+.neo-footer__sub-menu {
+    @apply mt-2 list-none p-0;
+}
+
+.neo-footer__sub-menu li a {
+    @apply text-sm leading-7 text-text-muted transition hover:text-text;
+}
+
+.neo-footer__bottom {
+    @apply mt-8 border-t border-outline/20 pt-4 text-xs uppercase tracking-wider text-text-muted;
+}

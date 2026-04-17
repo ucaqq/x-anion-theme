@@ -1,0 +1,17 @@
+<div class="neo-related" x-data="list('/ajax/suggestions/{{ post.slug }}', true, 8)">
+    <h3 class="neo-block-title">Related videos</h3>
+
+    <template x-for="video in data">
+        <a class="neo-related__item" :href="video.url">
+            <div class="neo-related__thumb-wrap">
+                <img class="neo-related__thumb" :src="video.thumbnail_file_url || '{{ link_asset('img/default-video.jpg') }}'" :alt="video.title" />
+            </div>
+            <div>
+                <h4 class="neo-related__title" x-text="video.title"></h4>
+                <p class="neo-related__meta" x-text="video.views + ' views'"></p>
+            </div>
+        </a>
+    </template>
+
+    <button x-bind="trigger" class="neo-load-more">Load more</button>
+</div>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    {% include 'partials/head.html' %}
+</head>
+<body>
+    {{ embed_render('top-banner-ads') | raw }}
+
+    <div id="neo-wrapper">
+        {% include 'partials/header.html' %}
+        <main id="neo-main">
+            {{ block('content') }}
+        </main>
+        {% include 'partials/footer.html' %}
+    </div>
+
+    {% include 'components/common_js.html' %}
+    {{ embed_render('ads-script') | raw }}
+</body>
+</html>

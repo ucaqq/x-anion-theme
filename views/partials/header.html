@@ -1,0 +1,96 @@
+{% set mainMenu = menu_solve('main') %}
+
+<header class="neo-header">
+    <div class="neo-header__brand-wrap">
+        <a href="/" class="neo-header__brand" aria-label="{{ website.getMetaValue('site-name') ?: website.name }}">
+            {% if website.getMetaValue('logo') %}
+                <img src="{{ website.getMetaValue('logo') }}" alt="{{ website.getMetaValue('site-name') ?: website.name }}" class="neo-header__logo" />
+            {% else %}
+                <span class="neo-header__name">{{ website.getMetaValue('site-name') ?: website.name }}</span>
+            {% endif %}
+        </a>
+        {% if mainMenu %}
+            <button
+                type="button"
+                class="neo-header__menu-toggle"
+                aria-expanded="false"
+                aria-controls="neo-mobile-menu"
+                onclick="toggleNeoMobileMenu()"
+            >
+                Menu
+            </button>
+        {% endif %}
+
+        {% if mainMenu %}
+            <nav class="neo-header__menu" aria-label="Main menu">
+                {% for item in mainMenu %}
+                    <a href="{{ item.link }}" class="neo-header__menu-item"{% if item.new_tab %} target="_blank"{% endif %}>{{ item.text }}</a>
+                {% endfor %}
+            </nav>
+        {% endif %}
+    </div>
+
+    <form action="{{ link_search() }}" method="GET" class="neo-header__search">
+        <input
+            type="search"
+            name="{{ website.getMetaValue('search-query-name') ?: 'keyword' }}"
+            placeholder="Search videos..."
+            class="neo-header__search-input"
+        />
+    </form>
+
+    {% if mainMenu %}
+        <div class="neo-header__menu-overlay" id="neo-mobile-menu" onclick="closeNeoMobileMenu()">
+            <nav class="neo-header__menu-drawer" aria-label="Main menu mobile" onclick="event.stopPropagation()">
+                {% for item in mainMenu %}
+                    <a href="{{ item.link }}" class="neo-header__menu-drawer-item"{% if item.new_tab %} target="_blank"{% endif %}>{{ item.text }}</a>
+                {% endfor %}
+            </nav>
+        </div>
+    {% endif %}
+</header>
+
+{% if mainMenu %}
+<script>
+function toggleNeoMobileMenu() {
+    const header = document.querySelector('.neo-header')
+    const button = document.querySelector('.neo-header__menu-toggle')
+    const opened = header.classList.toggle('neo-header--menu-open')
+    button.setAttribute('aria-expanded', opened ? 'true' : 'false')
+}
+
+function closeNeoMobileMenu() {
+    const header = document.querySelector('.neo-header')
+    const button = document.querySelector('.neo-header__menu-toggle')
+    header.classList.remove('neo-header--menu-open')
+    button.setAttribute('aria-expanded', 'false')
+}
+
+document.addEventListener('click', function (event) {
+    const header = document.querySelector('.neo-header')
+    if (!header || !header.classList.contains('neo-header--menu-open')) {
+        return
+    }
+
+    const drawer = header.querySelector('.neo-header__menu-drawer')
+    const toggle = header.querySelector('.neo-header__menu-toggle')
+    const target = event.target
+
+    if (drawer && drawer.contains(target)) {
+        return
+    }
+
+    if (toggle && toggle.contains(target)) {
+        return
+    }
+
+    closeNeoMobileMenu()
+})
+
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+        closeNeoMobileMenu()
+    }
+})
+</script>
+{% endif %}

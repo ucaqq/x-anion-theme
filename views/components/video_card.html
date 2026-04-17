@@ -1,0 +1,14 @@
+<a href="{{ video.getLink() }}" class="neo-card" aria-label="{{ video.getTitle() }}">
+    <div class="neo-card__thumb-wrap">
+        <img src="{{ video.getThumbnailFile() ? image_resize(300, video.getThumbnailFile()) : link_asset('img/default-video.jpg') }}" alt="{{ video.getTitle() }}" class="neo-card__thumb" />
+        {% if video.getFeaturedLabels() | length %}
+            <div class="neo-card__labels">
+                {% for label in video.getFeaturedLabels() %}
+                    <span class="neo-chip">{{ label }}</span>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+    <h3 class="neo-card__title">{{ video.getTitle() }}</h3>
+    <p class="neo-card__meta">{{ video.getModel().views | number_format }} views</p>
+</a>

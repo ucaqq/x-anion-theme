@@ -1,0 +1,37 @@
+<footer class="neo-footer">
+    <div class="neo-footer__top">
+        <div class="neo-footer__brand">
+            {% if website.getMetaValue('logo') %}
+                <img src="{{ website.getMetaValue('logo') }}" alt="{{ website.getMetaValue('site-name') ?: website.name }}" class="neo-footer__logo" />
+            {% endif %}
+            <h4 class="neo-footer__site-name">{{ website.getMetaValue('site-name') ?: website.name }}</h4>
+            {% if website.getMetaValue('footer-text') %}
+                <div class="neo-footer__text">{{ website.getMetaValue('footer-text') | raw }}</div>
+            {% endif %}
+        </div>
+
+        {% set footerMenu = menu_solve('footer') %}
+        {% if footerMenu %}
+            <div class="neo-footer__menus">
+                {% for item in footerMenu %}
+                    <div class="neo-footer__menu-group">
+                        <a href="{{ item.link }}" class="neo-footer__menu-title"{% if item.new_tab %} target="_blank"{% endif %}>{{ item.text }}</a>
+                        {% if item.items %}
+                            <ul class="neo-footer__sub-menu">
+                                {% for sub in item.items %}
+                                    <li>
+                                        <a href="{{ sub.link }}"{% if sub.new_tab %} target="_blank"{% endif %}>{{ sub.text }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="neo-footer__bottom">
+        <span>© {{ date('Y') }} {{ website.getMetaValue('site-name') ?: website.name }}</span>
+    </div>
+</footer>

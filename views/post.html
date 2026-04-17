@@ -1,0 +1,63 @@
+{% extends 'layouts/default.html' %}
+
+{% block content %}
+<div class="neo-post">
+    <div class="neo-post__main">
+        <div class="neo-post__player-wrap">
+            {% include 'components/theme_player.html' with { media } %}
+        </div>
+
+        <h1 class="neo-post__title">{{ post.title }}</h1>
+        <p class="neo-post__meta">{{ post.views | number_format }} views • {{ post.created_at | date('d/m/Y') }}</p>
+
+        {% if post.description %}
+            <p class="neo-post__description">{{ post.description }}</p>
+        {% endif %}
+
+        {% set websiteCategories = model_relation(post, 'websiteCategories') %}
+        {% if websiteCategories | length %}
+            <div class="neo-tag-list">
+                {% for websiteCategory in websiteCategories %}
+                    <a href="{{ link_to(websiteCategory) }}" class="neo-chip">{{ websiteCategory.title }}</a>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="neo-post__content-card">
+            {{ content.content | raw }}
+        </div>
+
+        <div class="neo-post__actions">
+            <span class="neo-action-link">Now playing</span>
+        </div>
+
+        <div class="neo-comments-wrap">
+            {% include 'components/comments.html' with {
+                endpoint: link_route('ajax.post.comments', { post: post.slug }),
+                count: post.comments_count,
+                show: true,
+                i18n: {
+                    toggle_button_text: 'Comments',
+                    input__name__label: 'Display name',
+                    input__content__placeholder: 'Write a comment...',
+                    message__successful: 'Comment submitted successfully.',
+                    submit_button_text: 'Post comment',
+                    loading_submit_button_text: 'Posting...',
+                    reply: 'Reply',
+                    load_more: 'Load more comments'
+                }
+            } %}
+        </div>
+    </div>
+
+    <aside class="neo-post__side">
+        {% include 'components/post/related_videos.html' with { post } %}
+    </aside>
+</div>
+
+<script>
+setTimeout(function () {
+  window.viewCount('{{ post.slug }}')
+}, 30000)
+</script>
+{% endblock %}

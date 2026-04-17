@@ -1,0 +1,34 @@
+{% extends 'layouts/default.html' %}
+
+{% block content %}
+<section class="neo-hero neo-hero--home">
+    <div>
+        <p class="neo-hero__tag">Featured</p>
+        <h1 class="neo-hero__title">{{ listData.getTitle() }}</h1>
+        {% if listData.getDescription() %}
+            <p class="neo-hero__desc">{{ listData.getDescription() }}</p>
+        {% endif %}
+        <div class="neo-hero__stats">
+            <span class="neo-hero__stat">Trending</span>
+            <span class="neo-hero__dot"></span>
+            <span class="neo-hero__stat">{{ listData.getResourcesCount() }} videos</span>
+        </div>
+    </div>
+</section>
+
+<section class="neo-grid-wrap">
+    <div class="neo-section-head">
+        <h2 class="neo-block-title">Trending now</h2>
+        <p class="neo-section-subtitle">Fresh picks from current highlights</p>
+    </div>
+    <div class="neo-grid">
+        {% for video in listData.getResources() %}
+            {% include 'components/video_card.html' with { video } %}
+        {% endfor %}
+    </div>
+
+    {% include 'components/neo_pagination.html' with {
+        count: listData.getResourcesCount()
+    } %}
+</section>
+{% endblock %}

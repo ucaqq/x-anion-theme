@@ -1,0 +1,15 @@
+<title>{{ pageTitle | raw | trim }}</title>
+<meta name="description" content="{{ pageDescription | raw | trim }}" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<link rel="canonical" href="{{ link_current(false) }}" />
+
+{{ embed_render('head') | raw }}
+
+{% include 'components/common_css.html' %}
+{% include 'components/common_open_graph.html' %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="{{ link_asset('css/style.css') }}?v={{ theme.dev_mode ? time() : 1 }}" rel="stylesheet" />

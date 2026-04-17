@@ -1,0 +1,14 @@
+{% if media is defined %}
+    {% include 'components/player.html' with {
+        playerClass: 'neo-player',
+        mediaWrapperClass: 'neo-player__medias',
+        fileWrapperClass: 'neo-player__media',
+        fileHeadingWrapperClass: 'neo-player__heading-wrap',
+        fileHeadingClass: 'neo-player__heading',
+        fileHeadingPrefix: 'Video',
+        cdnSelectorWrapperClass: 'neo-player__cdn-list',
+        cdnSelectorButtonClass: 'neo-pill-button',
+        cdnSelectorButtonActiveClass: 'neo-pill-button--active',
+        cdnSelectorButtonInactiveClass: 'neo-pill-button--inactive'
+    } %}
+{% endif %}

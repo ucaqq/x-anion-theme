@@ -1,0 +1,13 @@
+{% include 'components/pagination.html' with {
+    wrapperTag: 'div',
+    wrapperClass: 'neo-pagination-wrap',
+    paginationTag: 'nav',
+    paginationClass: 'neo-pagination',
+    paginationItemTag: 'div',
+    paginationItemClass: 'neo-pagination__item',
+    paginationItemActiveClass: 'neo-pagination__item--active',
+    paginationItemLinkClass: 'neo-pagination__link',
+    previousText: '←',
+    nextText: '→',
+    count: count ?: 0
+} %}
